@@ -55,31 +55,50 @@ No testimonials, no "trusted by" logos, no invented case-study metrics — anywh
 
 Redesigned 2026-11-10 (owner decisions the same day): the 3D experience is dropped, the
 site has one signature look with no light/dark toggle, and the page leads with Marlon,
-not with the practice. The brief that produced it is kept outside the repository.
+not with the practice. Restyled 2026-12-01 as **"drafting paper"** (owner: "more post
+vintage", pointing at the explainer film in Anthropic's *Previewing the Model Hardware
+Standard*). The film was studied frame by frame for its grammar, not copied: no brand,
+type family, artwork or layout of it is reused. Like the earlier brief, it is kept
+outside the repository.
 
-- **Palette, from fibre and patch-panel vernacular.** Paper `#F4F5FA` (ground), Ink
-  `#0B1230` (text, method band), Cobalt `#2742F5` (the signature colour: hero panel,
-  links, primary buttons), Signal yellow `#FFD12E` (single-mode jacket yellow: "verified"
-  marks and the contact band), Mist `#DDE1EE` (rules). The TIA-598 strand colours (blue,
-  orange, green, brown, slate) appear once, as information: they code the five
-  open-source categories. Rejected again: NVIDIA green (another company's trademark) and
-  the previous dark teal terminal look (read as a template, per the owner).
-- **Type.** Bricolage Grotesque (variable) for display, Hanken Grotesk (variable) for
-  text, both self-hosted through Fontsource. JetBrains Mono only for literal code, such
-  as the typed intent in the hero diagram. No all-caps eyebrows, no numbered section
-  labels, no middle-dot metadata strings.
-- **The one memorable thing** is the hero: the name set very large on a cobalt panel,
-  next to the reference fabric from `agentic-netops` (2 spines, 2 leaves, 4 clients)
-  drawn as an SVG that converges once on load and ends on "Verified on device". Its
-  resting state is the finished state, so reduced motion and print lose nothing
-  (`src/components/Fabric.astro`). Nothing else on the page animates by itself.
-- **Layout.** Three inset colour panels only (hero, method, contact). Everything else is
-  rows and rules on paper. Numbering appears only where the content is a sequence: the
-  three method steps and the career route.
-- **The mark** (`scripts/mark.mjs`): the three-node fabric path on a cobalt tile, the
-  last node yellow with the verification check. The social card, touch icon and favicons
-  regenerate from it; the card is set in static cuts of Bricolage Grotesque
-  (`scripts/assets`, OFL).
+- **Why this grammar fits.** The film shows one orchestrator driving many devices, with
+  each device turning green once it has done its job. That is Marlon's own subject:
+  intent in, agents and controllers, and nothing counts until the device confirms it.
+- **The sheet.** Warm paper `#E8E3D9`, a fine grain and an engineering grid (24 px cells,
+  a heavier line every fifth), all CSS on `body`; the grain is an inline SVG data URI
+  (`img-src data:` already allowed).
+- **Palette, colour as state.** Ink `#1E1C18` (text, the "acting" chip, the footer),
+  Graphite `#5B5549` (secondary text, 5.8:1), Rule `#C7BFB0`, Paper-light `#F3F0E9`
+  (chips). Sage `#46735E` is the single "verified" colour (lit leaves, the current career
+  stop, step 3, the contact band); it replaces signal yellow, and cobalt is retired.
+  The TIA-598 strand colours stay, aged toward the paper, and still only code the five
+  open-source categories.
+- **The chip** is the one object: a raised tile with a 1.5 px ink outline, a top
+  highlight and a soft shadow. Buttons, credential tags, sourced figures, durations,
+  career stops, method steps, badges and the diagram nodes are all chips. Ink means it
+  acts; sage means it is verified.
+- **Type.** Instrument Sans (variable) for display and text, IBM Plex Mono for drawing
+  labels, sourced figures, dates and literal commands; both self-hosted through
+  Fontsource. Bricolage, Hanken and the JetBrains Mono subset are gone. Still no
+  all-caps eyebrows, no numbered section labels, no middle-dot metadata strings.
+- **The one memorable thing** is still the hero: the name very large on the bare sheet,
+  next to the reference fabric from `agentic-netops` drawn as a lens of graph paper, the
+  intent as the ink chip, spines, leaves and hosts as outlined chips on thin wires, and
+  both leaves turning sage with their checks before "Verified on device". Opacity-only,
+  stepped animation; the resting state is the finished state
+  (`src/components/Fabric.astro`). Chip shadows in the SVG are flat offset shapes, not
+  an SVG filter, for the reason under *Cost of the hero diagram*.
+- **Layout.** Two inset panels (contact, in sage; the footer is ink). The method band is
+  no longer a panel: its three steps are chips on one wire (ink, paper, sage), the hero's
+  grammar flattened. The career route is chips hung on one wire. Everything else stays
+  rows and rules on paper.
+- **The mark** (`scripts/mark.mjs`): the three-node fabric path on an ink tile, the last
+  node sage-light with the check. The social card (the sheet, the name, the hero drawing
+  at rest) and the icons regenerate from it; the card is set in static Latin cuts of
+  Instrument Sans and IBM Plex Mono (`scripts/assets`, OFL).
+- **Portrait on drafting paper.** The photo keeps its baked cobalt panel but is shown as
+  a print: monochrome warm (CSS filter), in a paper mount tilted 1.2°. The panel reads as
+  a grey studio backdrop. Print drops the tilt.
 - **Portrait.** `PORTRAIT` in `src/lib/site.ts`. Since 2026-11-18 it is the studio
   photo, cut out of its grey backdrop and set on a flat cobalt panel with the head
   rising above the panel's top edge. The suit is already ink and the shirt paper, so
@@ -100,6 +119,8 @@ not with the practice. The brief that produced it is kept outside the repository
   in a few steps, inside a `contain: layout paint style` figure, which halves main-thread
   time on the home page. `text-wrap: balance`, the header blur and the `:has()` selector
   were removed in the same pass.
+- **Still out (2026-12-01):** `text-wrap: balance` and the header backdrop blur, for the
+  same CI-runner cost; the drafting-paper pass briefly reintroduced both and removed them.
 - **Removed:** the theme toggle and dark theme, the dot grid, orb and glow cards, scroll
   reveals, and `content-visibility` on home sections (it made axe report phantom
   overlaps; Lighthouse performance stays at 0.96 to 0.98 without it).

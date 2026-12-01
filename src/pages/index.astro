@@ -40,15 +40,16 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
 ---
 <Base>
   {/* ── Hero ─────────────────────────────────────────────────────────── */}
-  <div class="hero panel on-cobalt" id="top">
+  <div class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-text">
+        <p class="kicker mono">{SITE.location}. Network, cloud and AI infrastructure.</p>
         <h1>Marlon<br />Paz</h1>
         <p class="say">{STATEMENT}</p>
         <p class="who">Infrastructure architect in Abu Dhabi. I take plain-language intent to verified
           change on multivendor fabrics, Kubernetes platforms and GPU inference stacks.</p>
         <p class="ctas">
-          <a class="btn btn-yellow" href={mailto}>Email Marlon</a>
+          <a class="btn btn-ink" href={mailto}>Email Marlon</a>
           <button class="btn" type="button" data-twin-open>Ask my digital twin</button>
         </p>
       </div>
@@ -58,7 +59,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
           reported ready only after each leaf confirms it.</figcaption>
       </figure>
       <ul class="creds" aria-label="Credentials">
-        {HERO_CREDENTIALS.map((c) => <li>{c}</li>)}
+        {HERO_CREDENTIALS.map((c) => <li class="chip">{c}</li>)}
       </ul>
     </div>
   </div>
@@ -82,7 +83,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
     <div class="wrap">
       <ol class="route" aria-label="Career, oldest first">
         {route.map((t, i) => (
-          <li class:list={[{ now: i === route.length - 1 }]}>
+          <li class:list={['chip', { 'chip-sage now': i === route.length - 1 }]}>
             <span class="yr">{t.yr.replace(' — ', ' to ')}</span>
             <span class="ttl">{t.ttl}</span>
             <span class="org">{t.org.replace(' · ', ', ')}</span>
@@ -96,9 +97,11 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   <Section id="proof" title="Work you can check." layout="stack"
     intro="Everything here is public: a repository, a paper or a recording. Where a number appears, its source sits next to it.">
     <article class="feature">
+      <div class="screen chip">
       <video controls preload="none" playsinline poster="/assets/agentic-netops-demo-thumb.webp" aria-label="agentic-netops demo: intent to verified fabric in six and a half minutes">
         <source src="/assets/agentic-netops-demo.mp4" type="video/mp4" />
       </video>
+      </div>
       <div class="feature-text">
         <h3><a href={feature.data.url}>{feature.data.name}</a></h3>
         <p>{feature.data.note}</p>
@@ -106,7 +109,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
           from plain language, then proven with kubectl and on the SONiC leaves. The same design also runs on
           Nokia SR Linux, in <a href="https://github.com/mairp/agentic-netops-srl">agentic-netops-srl</a>.</p>
         <p class="figs">
-          {feature.data.badge.split(' · ').map((b) => <span class="fig">{b}</span>)}
+          {feature.data.badge.split(' · ').map((b, i) => <span class:list={['fig', { 'fig-ok': i === 0 }]}>{b}</span>)}
           <span class="fig-src">Source: {feature.data.source}</span>
         </p>
       </div>
@@ -131,7 +134,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
           <a href={`/services/${s.id}/`}>
             <span class="s-name">{s.data.name.replace(' — ', ': ')}</span>
             <span class="s-line">{s.data.oneLine}</span>
-            <span class="s-dur">{s.data.duration}</span>
+            <span class="s-dur fig">{s.data.duration}</span>
           </a>
         </li>
       ))}
@@ -148,18 +151,18 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   </Section>
 
   {/* ── Method ───────────────────────────────────────────────────────── */}
-  <Section id="method" title={`${METHOD}: intent in, evidence out.`} tone="ink" layout="stack"
+  <Section id="method" title={`${METHOD}: intent in, evidence out.`} layout="stack"
     intro="It is the loop the reference system runs, and it is how I run engagements. Nothing advances without evidence.">
     <ol class="steps">
-      <li>
+      <li class="chip chip-ink on-ink">
         <h3>Intent</h3>
         <p>Plain language plus constraints. <q>Stretch this mac-vrf across both leaves</q> is captured, scoped and checked against policy.</p>
       </li>
-      <li>
+      <li class="chip">
         <h3>Agents and controllers</h3>
         <p>Agents map the intent to declarative resources. Kubernetes controllers dry-run and apply them deterministically, with rollback.</p>
       </li>
-      <li>
+      <li class="chip chip-sage on-sage">
         <h3>Verified on device</h3>
         <p>gNMI proves it, or it did not happen. Each node passes a verification gate before the service is called ready.</p>
       </li>
@@ -174,10 +177,10 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
     intro="An AI agent grounded in my public work. It explains how the verification, the telemetry loops or the local GPU serving work, and points back to the repository or paper.">
     <ul class="asks">
       {questions.map((q) => (
-        <li><button type="button" data-twin-open data-twin-q={q}>{q}</button></li>
+        <li><button class="chip" type="button" data-twin-open data-twin-q={q}>{q}</button></li>
       ))}
     </ul>
-    <p class="ctas"><button class="btn btn-primary" type="button" data-twin-open>Open the chat</button></p>
+    <p class="ctas"><button class="btn btn-ink" type="button" data-twin-open>Open the chat</button></p>
     <p class="muted twin-note">It is not a live person and it can be wrong, so check anything important. The twin is
       itself a served inference app with telemetry and a human-check in front of it.</p>
   </Section>
@@ -258,10 +261,10 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   </Section>
 
   {/* ── Contact ──────────────────────────────────────────────────────── */}
-  <Section id="contact" title="One email starts it." tone="yellow" layout="stack"
+  <Section id="contact" title="One email starts it." tone="sage" layout="stack"
     intro="Scope a proof-of-value on your fabric, an assessment or a fractional engagement. Or just ask a hard question.">
     <p class="ctas contact-ctas">
-      <a class="btn btn-ink" href={mailto}>Email Marlon</a>
+      <a class="btn" href={mailto}>Email Marlon</a>
       <CopyButton text={SITE.email} label="Copy the address" />
     </p>
     <p class="contact-meta">{SITE.email}. I reply within two working days, from {SITE.location}, in English, Español or Português.</p>
@@ -269,21 +272,27 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
 </Base>
 
 <style>
-  /* hero */
-  .hero { padding: var(--space-7) 0 var(--space-5); margin-top: var(--space-1); }
+  /* hero: the name and the drawing on the bare sheet, a soft light falling on it */
+  .hero { position: relative; padding: var(--space-7) 0 var(--space-6); isolation: isolate; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 55% 65% at 72% 42%, rgb(255 255 255 / 0.4), transparent 70%);
+  }
   .hero-grid { display: grid; gap: var(--space-7) var(--space-6); }
-  .hero h1 { font-size: var(--step-5); line-height: 0.86; letter-spacing: -0.05em; font-weight: 750; margin: 0 0 var(--space-6); }
-  .say { font-family: var(--font-display); font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem); font-weight: 550; line-height: 1.15; letter-spacing: -0.02em; color: var(--fg-strong); max-width: 22ch; margin: 0 0 var(--space-4); }
-  .who { max-width: 34rem; margin: 0; }
+  .kicker { margin: 0 0 var(--space-5); font-size: 0.875rem; color: var(--muted); }
+  .hero h1 { font-size: var(--step-5); line-height: 0.86; letter-spacing: -0.055em; font-weight: 600; margin: 0 0 var(--space-6); }
+  .say { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem); font-weight: 500; line-height: 1.18; letter-spacing: -0.02em; color: var(--fg-strong); max-width: 22ch; margin: 0 0 var(--space-4); }
+  .who { max-width: 34rem; margin: 0; color: var(--muted); }
   .hero .ctas { margin-top: var(--space-6); }
-  .hero-fig { margin: 0; align-self: center; justify-self: center; width: 100%; max-width: 30rem; contain: layout paint style; }
-  .hero-fig figcaption { margin-top: var(--space-4); font-size: var(--step--1); color: var(--muted); max-width: 26rem; }
-  .creds { list-style: none; margin: 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--step--1); font-weight: 600; color: var(--fg-strong); }
+  .hero-fig { margin: 0; align-self: center; justify-self: center; width: 100%; max-width: 34rem; contain: layout paint style; }
+  .hero-fig figcaption { margin-top: var(--space-4); font-size: var(--step--1); color: var(--muted); max-width: 28rem; }
+  .creds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--step--1); font-weight: 500; }
+  .creds li { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-3); border-radius: 8px; border-width: 1.2px; }
   @media (min-width: 960px) {
-    .hero { padding: var(--space-8) 0 var(--space-5); }
-    .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .hero h1 { font-size: clamp(7rem, 11.5vw, 10.5rem); }
-    .creds { grid-column: 1 / -1; justify-content: space-between; }
+    .hero { padding: var(--space-8) 0 var(--space-6); }
+    .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; }
+    .hero h1 { font-size: clamp(7rem, 11vw, 10rem); }
+    .creds { grid-column: 1 / -1; }
   }
 
   /* about */
@@ -291,28 +300,30 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   .about h2 { max-width: 14ch; }
   .about .lede { max-width: 42rem; }
   .about p { max-width: 42rem; }
-  @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-7); } }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-7); } }
   .section { padding: var(--space-8) 0; }
   @media (min-width: 1000px) { .section { padding: var(--space-9) 0; } }
 
-  /* the career route: a real sequence, drawn as a line with stops */
-  .route { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; }
-  .route li { position: relative; display: grid; gap: 2px; padding: 0 0 var(--space-5) var(--space-6); border-left: 2px solid var(--mist); }
-  .route li:last-child { padding-bottom: 0; }
-  .route li::before { content: ''; position: absolute; left: -8px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--border-strong); }
-  .route li.now::before { background: var(--yellow); border-color: var(--ink); }
-  .route .yr { font-size: var(--step--1); color: var(--muted); }
-  .route .ttl { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.015em; color: var(--fg-strong); }
+  /* the career route: chips hung on one wire, oldest first, the current one sage */
+  .route { position: relative; list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+  .route::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; border-left: 1.5px solid var(--ink-line); }
+  .route li { position: relative; margin-left: 48px; padding: var(--space-3) var(--space-4); display: grid; gap: 2px; }
+  .route li::before { content: ''; position: absolute; left: -27.5px; top: 24px; width: 26px; border-top: 1.5px solid var(--ink-line); }
+  .route .yr { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+  .route .ttl { font-weight: 600; font-size: 1.0625rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--fg-strong); }
   .route .org { font-size: var(--step--1); color: var(--fg); }
+  .route li.now .yr, .route li.now .org, .route li.now .ttl { color: #fff; }
   @media (min-width: 1000px) {
-    .route { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .route li { border-left: 0; border-top: 2px solid var(--mist); padding: var(--space-5) var(--space-4) 0 0; }
-    .route li::before { left: 0; top: -8px; }
+    .route { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); padding-top: 28px; }
+    .route::before { left: 0; right: 0; top: 0; bottom: auto; border-left: 0; border-top: 1.5px solid var(--ink-line); }
+    .route li { margin-left: 0; }
+    .route li::before { left: 50%; top: -29.5px; width: 0; height: 28px; border-top: 0; border-left: 1.5px solid var(--ink-line); }
   }
 
   /* proof */
   .feature { display: grid; gap: var(--space-5); margin-bottom: var(--space-7); }
-  .feature video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--ink); display: block; }
+  .screen { padding: 10px; border-radius: 14px; }
+  .feature video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--ink); display: block; }
   .feature h3, .evidence h3 { font-size: var(--step-2); margin-bottom: var(--space-3); }
   .feature h3 a, .evidence h3 a, .depth h3 a { color: inherit; text-decoration: none; }
   .feature h3 a:hover, .evidence h3 a:hover, .depth h3 a:hover { color: var(--accent); text-decoration: underline; }
@@ -326,50 +337,58 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   }
 
   /* services */
-  .services a { display: grid; gap: var(--space-1) var(--space-5); padding: var(--space-5) 0; text-decoration: none; color: var(--fg); }
+  .services a { display: grid; gap: var(--space-2) var(--space-5); padding: var(--space-5) 0; text-decoration: none; color: var(--fg); }
   .s-name { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.15; letter-spacing: -0.02em; color: var(--fg-strong); }
-  .s-dur { font-size: var(--step--1); color: var(--muted); }
-  .services a:hover .s-name { color: var(--accent); }
+  .s-line { color: var(--muted); }
+  .s-dur { justify-self: start; }
+  .services a:hover .s-name { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
   @media (min-width: 700px) {
     .services a { grid-template-columns: minmax(0, 1fr) auto; }
     .s-line { grid-column: 1; max-width: 40rem; }
-    .s-dur { grid-column: 2; grid-row: 1; align-self: center; text-align: right; }
+    .s-dur { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; }
   }
   .sub { margin: var(--space-8) 0 var(--space-4); font-size: var(--step-2); }
   .engs { margin: 0; display: grid; gap: var(--space-5) var(--space-6); }
-  .engs dt { font-weight: 650; color: var(--fg-strong); }
-  .engs .dur { display: block; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+  .engs dt { font-weight: 600; color: var(--fg-strong); }
+  .engs .dur { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
   .engs dd { margin: var(--space-2) 0 0; font-size: var(--step--1); }
   @media (min-width: 700px) { .engs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  /* method: three numbered steps, because it is a sequence */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); counter-reset: step; }
-  .steps li { counter-increment: step; border-top: 1px solid var(--border); padding-top: var(--space-4); }
-  .steps li::before { content: counter(step); display: block; font-family: var(--font-display); font-weight: 700; font-size: 3.5rem; line-height: 1; letter-spacing: -0.04em; color: var(--yellow); margin-bottom: var(--space-4); }
+  /* method: the hero's grammar, flattened. Three chips on one wire: ink acts,
+     paper plans, sage is verified. */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); counter-reset: step; position: relative; }
+  .steps li { counter-increment: step; position: relative; padding: var(--space-5) var(--space-5) var(--space-6); border-radius: 14px; }
+  .steps li::before { content: 'Step ' counter(step); display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-bottom: var(--space-4); }
   .steps h3 { font-size: var(--step-2); }
-  .steps p { margin: 0; }
+  .steps p { margin: 0; color: var(--fg); }
   .steps q { color: var(--fg-strong); }
-  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .steps li:not(:last-child)::after { content: ''; position: absolute; left: 50%; bottom: calc(-1 * var(--space-6) - 1.5px); height: var(--space-6); border-left: 1.5px solid var(--ink-line); }
+  @media (min-width: 860px) {
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+    .steps li:not(:last-child)::after { left: auto; right: calc(-1 * var(--space-7) - 1.5px); bottom: auto; top: 50%; width: var(--space-7); height: 0; border-left: 0; border-top: 1.5px solid var(--ink-line); }
+  }
   .loop-back { margin: var(--space-7) 0 0; max-width: 46rem; color: var(--muted); }
 
   /* twin */
   .asks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); justify-items: start; }
   .asks button {
-    font: inherit; font-family: var(--font-display); font-weight: 550; font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.015em; text-align: left;
-    color: var(--fg-strong); background: var(--surface); border: 0; border-radius: 20px 20px 20px 4px;
-    padding: var(--space-4) var(--space-5); cursor: pointer; box-shadow: inset 0 0 0 1px var(--border); min-height: 48px;
+    font: inherit; font-family: var(--font-display); font-weight: 500; font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.015em; text-align: left;
+    color: var(--fg-strong); border-radius: 14px 14px 14px 3px;
+    padding: var(--space-4) var(--space-5); cursor: pointer; min-height: 48px;
+    transition: transform 0.15s ease, border-color 0.15s;
   }
-  .asks button:hover { box-shadow: inset 0 0 0 2px var(--cobalt); }
+  .asks button:hover { transform: translateY(-1px); border-color: var(--sage-ink); }
+  @media (prefers-reduced-motion: reduce) { .asks button { transition: none; } .asks button:hover { transform: none; } }
   .twin-note { margin: var(--space-5) 0 0; font-size: var(--step--1); max-width: 40rem; }
 
   /* papers, labs, method */
   .depth li { display: grid; gap: var(--space-2) var(--space-5); padding: var(--space-5) 0; }
-  .depth .kind { font-size: var(--step--1); color: var(--muted); }
+  .depth .kind { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
   .depth h3 { font-size: 1.3rem; margin-bottom: var(--space-2); }
   .depth p { margin: 0; }
-  @media (min-width: 700px) { .depth li { grid-template-columns: 8rem minmax(0, 1fr); } .depth .kind { padding-top: 0.2rem; } }
+  @media (min-width: 700px) { .depth li { grid-template-columns: 9rem minmax(0, 1fr); } .depth .kind { padding-top: 0.25rem; } }
 
-  /* open-source ledger: the strand colour codes the category */
+  /* open-source ledger: the strand colour codes the category, drawn as a jacketed fibre */
   .ledger { display: grid; gap: var(--space-7); margin-bottom: var(--space-6); }
   .cat { --strand: var(--strand-slate); }
   .cat-network { --strand: var(--strand-blue); }
@@ -377,12 +396,12 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   .cat-inference { --strand: var(--strand-green); }
   .cat-method { --strand: var(--strand-brown); }
   .cat h3 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--step-2); margin: 0; padding-bottom: var(--space-4); }
-  .cat h3::before { content: ''; flex: none; width: 2.5rem; height: 6px; border-radius: 3px; background: var(--strand); }
+  .cat h3::before { content: ''; flex: none; width: 2.5rem; height: 7px; border-radius: 4px; background: var(--strand); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(50 40 25 / 0.3); }
   .cat ul { list-style: none; margin: 0; padding: 0; display: grid; column-gap: var(--space-7); }
   .cat li { display: grid; gap: 2px; align-content: start; padding: var(--space-4) 0; border-top: 1px solid var(--border); font-size: var(--step--1); }
-  .cat li a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 650; font-size: var(--step-0); color: var(--fg-strong); text-decoration: none; justify-self: start; }
+  .cat li a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; font-size: var(--step-0); color: var(--fg-strong); text-decoration: none; justify-self: start; }
   .cat li a:hover { color: var(--accent); text-decoration: underline; }
-  .cat .meta { display: flex; gap: var(--space-4); color: var(--muted); font-size: 0.8125rem; }
+  .cat .meta { display: flex; gap: var(--space-4); color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
   @media (min-width: 800px) { .cat ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1000px) {
     .cat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); }
@@ -392,4 +411,8 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
   /* contact */
   .contact-ctas { margin-top: 0; }
   .contact-meta { margin: var(--space-5) 0 0; max-width: 40rem; }
+
+  @media print {
+    .route li, .steps li { break-inside: avoid; }
+  }
 </style>

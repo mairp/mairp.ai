@@ -4,26 +4,14 @@
 interface Props { text: string; label?: string }
 const { text, label = 'Copy' } = Astro.props;
 ---
-<button type="button" class="copy" data-copy={text} hidden>
+<button type="button" class="copy btn" data-copy={text} hidden>
   <span class="copy-label">{label}</span>
   <span class="visually-hidden" aria-live="polite"></span>
 </button>
 
 <style>
-  .copy {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 650;
-    color: var(--fg-strong);
-    background: transparent;
-    border: 2px solid var(--fg-strong);
-    border-radius: 999px;
-    padding: 0.8rem 1.4rem;
-    cursor: pointer;
-    min-height: 48px;
-  }
-  .copy:hover { background: var(--fg-strong); color: var(--bg); }
-  .copy[data-done] { background: var(--fg-strong); color: var(--bg); }
+  .copy[hidden] { display: none; }
+  .copy[data-done] { background: var(--sage); border-color: var(--sage-ink); color: #fff; }
 </style>
 
 <script>

@@ -22,14 +22,14 @@ import { BADGES, SITE } from '../lib/site';
   .cert-grid { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
   .cert-badge {
     display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); height: 100%;
-    padding: var(--space-4); background: var(--surface); border-radius: var(--radius);
+    padding: var(--space-4); background: var(--paper-light); border-radius: var(--radius);
     text-decoration: none; color: var(--fg);
-    box-shadow: inset 0 0 0 1px var(--border);
-    transition: box-shadow 0.18s;
+    border: var(--chip-border); box-shadow: var(--chip-shadow);
+    transition: transform 0.15s ease, border-color 0.15s;
   }
-  .cert-badge:hover, .cert-badge:focus-visible { box-shadow: inset 0 0 0 2px var(--cobalt); }
+  .cert-badge:hover, .cert-badge:focus-visible { transform: translateY(-2px); border-color: var(--sage-ink); }
   .cert-badge img { width: 5.5rem; height: 5.5rem; object-fit: contain; margin-bottom: var(--space-2); }
-  .cert-name { font-size: var(--step--1); font-weight: 650; line-height: 1.3; color: var(--fg-strong); }
-  .cert-meta { font-size: 0.8125rem; color: var(--muted); margin-top: auto; }
-  @media (prefers-reduced-motion: reduce) { .cert-badge { transition: none; } }
+  .cert-name { font-size: var(--step--1); font-weight: 600; line-height: 1.3; color: var(--fg-strong); }
+  .cert-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-top: auto; }
+  @media (prefers-reduced-motion: reduce) { .cert-badge { transition: none; } .cert-badge:hover { transform: none; } }
 </style>

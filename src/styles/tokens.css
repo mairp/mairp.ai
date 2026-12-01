@@ -1,20 +1,21 @@
 /* Design tokens: the only place colours, type and spacing are defined.
-   One signature look, no theme branches. The palette comes from fibre and
-   patch-panel vernacular: a cool paper ground, ink text, cobalt as the voice,
-   single-mode jacket yellow for "verified". See DECISIONS.md → Design. */
+   One signature look, no theme branches: "drafting paper". A warm sheet with an
+   engineering grid, raised tiles (chips) as the one object, thin ink wires, and
+   colour used as state: ink for what acts, sage for what is verified.
+   See DECISIONS.md → Design and prompts-redesign/03-post-vintage-prompt.md. */
 
 :root {
   /* type */
-  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
   --step-2: 1.5rem;
   --step-3: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
-  --step-4: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem);
-  --step-5: clamp(5rem, 20vw, 9.5rem);
+  --step-4: clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem);
+  --step-5: clamp(4.2rem, 2.2rem + 9vw, 9rem);
   --leading: 1.6;
 
   /* spacing */
@@ -29,68 +30,74 @@
   --space-9: 7rem;
   --gutter: 16px;
   --max: 78rem;
-  --radius: 14px;
-  --radius-panel: 28px;
+  --radius: 10px;
+  --radius-panel: 22px;
+  --cell: 24px; /* the grid's minor cell; the major line falls every fifth cell */
 
   /* palette */
-  --paper: #f4f5fa;
-  --ink: #0b1230;
-  --cobalt: #2742f5;
-  --cobalt-deep: #1b31c9;
-  --yellow: #ffd12e;
-  --mist: #dde1ee;
+  --paper: #e8e3d9;
+  --paper-light: #f3f0e9;
+  --paper-deep: #dcd5c8;
+  --ink: #1e1c18;
+  --ink-line: #3a362f;
+  --graphite: #5b5549;
+  --rule: #c7bfb0;
+  --sage: #46735e;
+  --sage-deep: #3e6853;
+  --sage-ink: #2f5444;
+  --sage-light: #a8d3bb;
+  --grid-minor: rgb(60 52 40 / 0.065);
+  --grid-major: rgb(60 52 40 / 0.12);
+
+  /* the raised tile: outline, top highlight, soft shadow on the paper */
+  --chip-border: 1.5px solid var(--ink-line);
+  --chip-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 4px 8px -2px rgb(50 40 25 / 0.22), 0 1px 2px rgb(50 40 25 / 0.18);
+  --chip-shadow-pressed: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 1px rgb(50 40 25 / 0.25);
 
   /* roles (the twin widget and every component read these) */
   --bg: var(--paper);
-  --surface: #ffffff;
-  --surface-2: #e9ecf6;
-  --border: var(--mist);
-  --border-strong: #8a93b2;
-  --fg: #1c2444;
+  --surface: var(--paper-light);
+  --surface-2: var(--paper-deep);
+  --border: var(--rule);
+  --border-strong: var(--ink-line);
+  --fg: #2b2823;
   --fg-strong: var(--ink);
-  --muted: #4e5878;
-  --accent: var(--cobalt);
+  --muted: var(--graphite);
+  --accent: var(--sage-ink);
   --accent-ink: #ffffff;
-  --ok: #0b7a3b;
+  --ok: var(--sage);
   --warn: #8a5200;
-  --err: #c42b2b;
-  --focus: var(--cobalt);
+  --err: #a8322a;
+  --focus: var(--sage-ink);
 
-  /* TIA-598 strand colours: they code the five open-source categories. */
-  --strand-blue: #2742f5;
-  --strand-orange: #f26a1b;
-  --strand-green: #1e9e55;
-  --strand-brown: #8a5a33;
-  --strand-slate: #5c6784;
+  /* TIA-598 strand colours, aged toward the paper: they code the five
+     open-source categories and nothing else. */
+  --strand-blue: #3b5f9e;
+  --strand-orange: #c8672c;
+  --strand-green: #46735e;
+  --strand-brown: #85603f;
+  --strand-slate: #6b6f78;
 
   color-scheme: light;
 }
 
-/* Local palettes: a section sets one class and every child reads the same roles. */
-.on-cobalt {
-  --bg: var(--cobalt);
-  --fg: #e6eaff;
-  --fg-strong: #ffffff;
-  --muted: #d3daff;
-  --accent: #ffffff;
-  --border: rgb(255 255 255 / 0.28);
-  --focus: var(--yellow);
-}
+/* Local palettes: a block sets one class and every child reads the same roles. */
 .on-ink {
   --bg: var(--ink);
-  --fg: #d5daee;
+  --surface: #2a2722;
+  --fg: #d9d3c7;
   --fg-strong: #ffffff;
-  --muted: #aab3d4;
-  --accent: #a9b8ff;
-  --border: #2a3360;
-  --focus: var(--yellow);
+  --muted: #b7b0a2;
+  --accent: var(--sage-light);
+  --border: #4a453c;
+  --focus: var(--sage-light);
 }
-.on-yellow {
-  --bg: var(--yellow);
-  --fg: #1c2444;
-  --fg-strong: var(--ink);
-  --muted: #3a3f55;
-  --accent: var(--ink);
-  --border: rgb(11 18 48 / 0.25);
-  --focus: var(--ink);
+.on-sage {
+  --bg: var(--sage-deep);
+  --fg: #f1f7f3;
+  --fg-strong: #ffffff;
+  --muted: #eaf3ee;
+  --accent: #ffffff;
+  --border: rgb(255 255 255 / 0.3);
+  --focus: #ffffff;
 }

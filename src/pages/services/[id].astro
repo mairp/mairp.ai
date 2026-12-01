@@ -24,7 +24,7 @@ const [name, tag] = s.name.split(' — ');
       {tag && <p class="tag">{tag}</p>}
       <p class="lede">{s.oneLine}</p>
       <p class="ctas">
-        <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Scoping: ' + s.name)}`}>Email Marlon about this</a>
+        <a class="btn btn-ink" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Scoping: ' + s.name)}`}>Email Marlon about this</a>
         <button class="btn" type="button" data-twin-open>Ask my digital twin</button>
       </p>
     </div>
@@ -83,10 +83,10 @@ const [name, tag] = s.name.split(' — ');
 <style>
   .crumb { margin: 0 0 var(--space-4); font-size: var(--step--1); }
   .crumb a { display: inline-flex; align-items: center; min-height: 44px; }
-  .tag { font-family: var(--font-display); font-weight: 550; font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); margin: 0; }
+  .tag { font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.02em; color: var(--sage-ink); margin: 0; }
   .facts { margin: var(--space-5) 0 0; display: grid; gap: var(--space-3); }
   .facts div { display: grid; gap: 0 var(--space-4); }
-  .facts dt { font-weight: 650; color: var(--fg-strong); }
+  .facts dt { font-weight: 600; color: var(--fg-strong); }
   .facts dd { margin: 0; }
   @media (min-width: 600px) { .facts div { grid-template-columns: 8rem minmax(0, 1fr); } }
   .list li { padding: var(--space-3) 0; max-width: 46rem; }

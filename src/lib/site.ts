@@ -28,7 +28,8 @@ export const NAV = [
 /**
  * The portrait. Set `src` (4:5, 640 px wide) and `small` (400 px wide) to files under public/assets
  * and the About band and the About page show it; while it is null they show the
- * typographic place card instead. The image carries its own cobalt panel and is
+ * typographic place card instead. The image carries its own cobalt panel (shown as a
+ * monochrome print on the drafting-paper look) and is
  * transparent around it (see DECISIONS.md, Design). /assets is cached for a day, so a
  * new photo gets a new file name.
  */
