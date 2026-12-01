@@ -36,20 +36,20 @@
     position: fixed; right: max(var(--gutter), 16px); bottom: 20px; z-index: 80;
     display: inline-flex; align-items: center; gap: var(--space-2);
     background: var(--ink); color: #fff;
-    border: 0;
-    border-radius: 999px; padding: 0.75rem 1.2rem; cursor: pointer;
-    font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 650;
-    box-shadow: 0 12px 30px -10px rgb(11 18 48 / 0.5);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius); padding: 0.75rem 1.2rem; cursor: pointer;
+    font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 600;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 12px 28px -10px rgb(40 32 20 / 0.55);
     min-height: 48px;
   }
-  #twin-launch:hover { background: var(--cobalt); }
+  #twin-launch:hover { background: var(--sage-ink); border-color: var(--sage-ink); }
   #twin-launch.tucked { visibility: hidden; }
   #twin-panel {
     position: fixed; right: max(var(--gutter), 16px); bottom: 20px; z-index: 90;
     width: min(420px, calc(100vw - 32px));
     display: none; flex-direction: column;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-    box-shadow: 0 30px 80px -20px rgb(11 18 48 / 0.45);
+    background: var(--surface); border: var(--chip-border); border-radius: 16px;
+    box-shadow: 0 30px 80px -20px rgb(40 32 20 / 0.5);
     max-height: min(600px, calc(100vh - 40px)); overflow: hidden;
   }
   #twin-panel.open { display: flex; }

@@ -1,13 +1,14 @@
 ---
 // The portrait slot. With PORTRAIT set in src/lib/site.ts it shows the photo;
 // until then it shows a typographic place card, so the page is finished either way.
-// The photo is a cut-out on a cobalt panel that is part of the image, with the head
-// rising above the panel on transparency, so the img gets no background, radius or crop.
+// The photo is a cut-out on a cobalt panel that is part of the image. On drafting
+// paper it is shown as a print: monochrome, warm, in a raised paper mount, so the
+// baked-in panel reads as a grey studio backdrop.
 import { PORTRAIT, SITE } from '../lib/site';
 const places = ['Lisboa', 'Abu Dhabi'];
 ---
 {PORTRAIT ? (
-  <figure class="portrait">
+  <figure class="portrait chip">
     <img src={PORTRAIT.src} srcset={`${PORTRAIT.small} 400w, ${PORTRAIT.src} ${PORTRAIT.width}w`} sizes="(min-width: 900px) 320px, 192px" alt={`Portrait of ${SITE.name}`} width={PORTRAIT.width} height={PORTRAIT.height} loading="lazy" decoding="async" />
     <figcaption>{places.join(', ')}</figcaption>
   </figure>
@@ -22,15 +23,20 @@ const places = ['Lisboa', 'Abu Dhabi'];
 )}
 
 <style>
-  .portrait { margin: 0; max-width: 12rem; }
-  @media (min-width: 900px) { .portrait { max-width: 20rem; } }
-  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
-  .portrait figcaption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+  .portrait { margin: 0; max-width: 13rem; padding: 10px 10px 12px; rotate: -1.2deg; }
+  @media (min-width: 900px) { .portrait { max-width: 19rem; padding: 12px 12px 14px; } }
+  .portrait img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 4px;
+    background: #8d877c;
+    filter: grayscale(1) sepia(0.28) contrast(1.06) brightness(1.03);
+  }
+  .portrait figcaption { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+  @media print { .portrait { rotate: none; } }
 
-  .places { background: var(--mist); border-radius: var(--radius-panel); padding: var(--space-6); display: grid; gap: var(--space-6); align-content: space-between; min-height: 18rem; }
+  .places { background: var(--paper-deep); border-radius: var(--radius-panel); padding: var(--space-6); display: grid; gap: var(--space-6); align-content: space-between; min-height: 18rem; }
   .places ol { list-style: none; margin: 0; padding: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); }
-  .places li { color: var(--border-strong); }
-  .places li:last-child { color: var(--cobalt); }
+  .places li { color: var(--graphite); }
+  .places li:last-child { color: var(--sage-ink); }
   .places .langs { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--ink); }
   @media (min-width: 900px) { .places { min-height: 24rem; } }
 </style>
