@@ -34,17 +34,6 @@ const services = defineCollection({
   }),
 });
 
-const engagements = defineCollection({
-  loader: file('src/content/engagements.yaml'),
-  schema: z.object({
-    name: z.string(),
-    order: z.number(),
-    duration: z.string(),
-    deliverable: z.string(),
-    prerequisites: z.string(),
-  }),
-});
-
 const proof = defineCollection({
   loader: file('src/content/proof.yaml'),
   schema: z.object({
@@ -82,4 +71,4 @@ const repos = defineCollection({
   }),
 });
 
-export const collections = { services, engagements, proof, faq, repos };
+export const collections = { services, proof, faq, repos };

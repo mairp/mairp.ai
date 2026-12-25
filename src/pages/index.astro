@@ -12,12 +12,17 @@ import FAQ from '../components/FAQ.astro';
 import CopyButton from '../components/CopyButton.astro';
 import { SITE, VENDORS, METHOD, TRAJECTORY_HOME, PAPERS, STATEMENT, HERO_CREDENTIALS } from '../lib/site';
 
+// The home page shows the badges that back the services; /about/ shows the whole wall.
+const HOME_BADGES = ['nvidia-ncp-agentic-ai', 'nvidia-nca-aiio', 'cisco-ccie-sp', 'lf-cka', 'cisco-ccnp-automation', 'cisco-ccnp-data-center', 'nokia-ncp-dcf'];
+
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const proof = (await getCollection('proof')).sort((a, b) => a.data.order - b.data.order);
-const engagements = (await getCollection('engagements')).sort((a, b) => a.data.order - b.data.order);
 const repos = (await getCollection('repos')).sort((a, b) => a.data.order - b.data.order);
 
 const [feature, ...evidence] = proof;
+
+// The ledger shows the lead repositories of each line (repos.yaml order: pinned first); the rest are on GitHub.
+const LEDGER_PER_LINE = 3;
 
 const categories: { id: string; label: string }[] = [
   { id: 'network', label: 'Network and fabric' },
@@ -46,8 +51,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
         <p class="kicker mono">{SITE.location}. Network, cloud and AI infrastructure.</p>
         <h1>Marlon<br />Paz</h1>
         <p class="say">{STATEMENT}</p>
-        <p class="who">Infrastructure architect in Abu Dhabi. I take plain-language intent to verified
-          change on multivendor fabrics, Kubernetes platforms and GPU inference stacks.</p>
+        <p class="who">I take plain-language intent to verified change on multivendor fabrics, Kubernetes platforms and GPU inference stacks.</p>
         <p class="ctas">
           <a class="btn btn-ink" href={mailto}>Email Marlon</a>
           <button class="btn" type="button" data-twin-open>Ask my digital twin</button>
@@ -127,7 +131,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
 
   {/* ── Services ─────────────────────────────────────────────────────── */}
   <Section id="services" title="How I can help."
-    intro="Seven lines of work with one thesis: automation you can audit. Each has a defined outcome, a duration and public evidence behind it.">
+    intro="Seven lines of work, one thesis: automation you can audit. Each is fixed-scope phases priced up front, or a retainer.">
     <ul class="rows services">
       {services.map((s) => (
         <li>
@@ -139,15 +143,6 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
         </li>
       ))}
     </ul>
-    <h3 class="sub">Ways to engage</h3>
-    <dl class="engs">
-      {engagements.map((e) => (
-        <div>
-          <dt>{e.data.name}<span class="dur">{e.data.duration}</span></dt>
-          <dd>{e.data.deliverable}</dd>
-        </div>
-      ))}
-    </dl>
   </Section>
 
   {/* ── Method ───────────────────────────────────────────────────────── */}
@@ -213,7 +208,7 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
         <div>
           <h3>Specstride, spec-driven delivery for coding agents</h3>
           <p><a href="https://specstride.ai">specstride.ai</a> drives coding agents phase by phase behind an independent
-            critic and learns from its own telemetry. <a href="https://github.com/mairp/mixture-of-loops">mixture-of-loops</a>
+            reviewer and learns from its own telemetry. <a href="https://github.com/mairp/mixture-of-loops">mixture-of-loops</a>
             compiles Spec Kit features into unattended pipelines.</p>
         </div>
       </li>
@@ -222,10 +217,11 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
 
   {/* ── Open source ──────────────────────────────────────────────────── */}
   <Section id="open-source" title="The open-source ledger." layout="stack"
-    intro="My public repositories, synced from GitHub every day and grouped by line of work.">
+    intro="The lead repositories in each line of work, synced from GitHub every day.">
     <div class="ledger">
       {categories.map((c) => {
-        const items = repos.filter((r) => r.data.category === c.id);
+        const all = repos.filter((r) => r.data.category === c.id);
+        const items = all.slice(0, LEDGER_PER_LINE);
         return items.length > 0 && (
           <div class:list={['cat', `cat-${c.id}`]}>
             <h3>{c.label}</h3>
@@ -236,7 +232,6 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
                   <span class="desc">{r.data.description}</span>
                   <span class="meta">
                     {r.data.lang && <span>{r.data.lang}</span>}
-                    {typeof r.data.stars === 'number' && r.data.stars > 0 && <span>{r.data.stars} {r.data.stars === 1 ? 'star' : 'stars'}</span>}
                     {r.data.forks === 'fork' && <span>fork</span>}
                   </span>
                 </li>
@@ -246,13 +241,13 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
         );
       })}
     </div>
-    <p class="muted"><a href="https://github.com/mairp?tab=repositories">See every repository on GitHub</a></p>
+    <p class="muted"><a href="https://github.com/mairp?tab=repositories">See all {repos.length} repositories on GitHub</a></p>
   </Section>
 
   {/* ── Certifications ───────────────────────────────────────────────── */}
   <Section id="background" title="Certified across the stack." layout="stack"
     intro={`Multivendor is the offer, not an add-on: ${VENDORS.map((v) => v.replace(/ \(.*\)$/, '')).join(', ')}.`}>
-    <CertBadges />
+    <CertBadges only={HOME_BADGES} />
   </Section>
 
   {/* ── FAQ ──────────────────────────────────────────────────────────── */}
@@ -347,12 +342,6 @@ const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent('Scoping quest
     .s-line { grid-column: 1; max-width: 40rem; }
     .s-dur { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; }
   }
-  .sub { margin: var(--space-8) 0 var(--space-4); font-size: var(--step-2); }
-  .engs { margin: 0; display: grid; gap: var(--space-5) var(--space-6); }
-  .engs dt { font-weight: 600; color: var(--fg-strong); }
-  .engs .dur { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
-  .engs dd { margin: var(--space-2) 0 0; font-size: var(--step--1); }
-  @media (min-width: 700px) { .engs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* method: the hero's grammar, flattened. Three chips on one wire: ink acts,
      paper plans, sage is verified. */

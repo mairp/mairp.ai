@@ -263,3 +263,14 @@ agents / inference / method / applied), descriptions, pins and ordering live in 
 `overrides.json`. When the site file changes, the pipeline commits this repo **and
 runs `npm run deploy` on the host** so the live grid stays current without any deploy
 token in GitHub. Identical GitHub state → byte-identical file → no spurious commits.
+
+## Shorter home page (2026-12-25)
+
+The owner asked for the same review as specstride.ai, applied with the reviewer's own criteria. The home page went from about 2,900 to about 2,200 words.
+
+- **Ways to engage removed.** Seven service lines plus six engagement shapes made 13 offers that overlapped ("Fractional" was in both). The services intro now says it in one line: fixed-scope phases priced up front, or a retainer. `engagements.yaml` and its collection are gone; git history keeps them.
+- **The ledger shows the three lead repositories per line of work** (repos.yaml order, pinned first), with "See all N repositories on GitHub". Star counts of 1 to 4 are no longer shown: they weakened the evidence instead of adding to it. repos.yaml and the daily sync are unchanged.
+- **Certifications:** the home page shows seven badges that back the services (NVIDIA ×2, CCIE SP, CKA, CCNP Automation, CCNP DC, Nokia DCF); `/about/` keeps the whole wall (`CertBadges only=…`).
+- **FAQ: six questions instead of nine.** Removed "build or advise", "vendor X" and "who controls the automation", which repeated the proof, certifications and method bands. The quantum answer is shortened.
+- **Hero:** the "who" line no longer repeats Abu Dhabi, which the kicker already says.
+- **Specstride role names** follow specstride.ai: "reviewer", not "critic" (method band here; repo descriptions through `portfolio-sync/overrides.json`).

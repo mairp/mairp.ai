@@ -2,10 +2,15 @@
 // The certification wall: self-hosted images, each linking to its public
 // verification page.
 import { BADGES, SITE } from '../lib/site';
+
+// `only` (badge image ids) picks a subset, in the wall's own order; without it the whole wall shows.
+interface Props { only?: string[] }
+const { only } = Astro.props;
+const shown = only ? BADGES.filter((b) => only.includes(b.img)) : BADGES;
 ---
 <div class="cert-badges">
   <ul class="cert-grid">
-    {BADGES.map((b) => (
+    {shown.map((b) => (
       <li>
         <a class="cert-badge" href={b.url} target="_blank" rel="noopener noreferrer" title={`Verify: ${b.name}`}>
           <img src={`/assets/badges/${b.img}.webp`} alt="" width="88" height="88" loading="lazy" decoding="async" />
@@ -15,7 +20,7 @@ import { BADGES, SITE } from '../lib/site';
       </li>
     ))}
   </ul>
-  <p class="muted">Each badge opens its public verification page. The full list is on <a href={SITE.credly}>Credly</a>.</p>
+  <p class="muted">Each badge opens its public verification page.{only && <> All {BADGES.length} are on the <a href="/about/">about page</a>.</>} The full list is on <a href={SITE.credly}>Credly</a>.</p>
 </div>
 
 <style>
