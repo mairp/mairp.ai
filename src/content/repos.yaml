@@ -24,17 +24,17 @@
 - id: "specstride-plugin"
   name: "specstride-plugin"
   url: https://github.com/mairp/specstride-plugin
-  description: "Development governance for coding agents, as a Claude Code plugin: every phase reviewed by a separate critic, signed and committed."
+  description: "Development governance for coding agents, as a Claude Code plugin: every phase approved by a separate reviewer, signed and committed."
   lang: "TypeScript"
   langColor: "#3178c6"
-  stars: 2
+  stars: 3
   category: method
   pinned: true
   order: 2
 - id: "specstride"
   name: "specstride"
   url: https://github.com/mairp/specstride
-  description: "The earlier Python Specstride orchestrator: drives an agent through Spec Kit phases behind an LLM critic gate, diagnoses stuck phases and tunes its own per-phase settings from run telemetry."
+  description: "The earlier Python Specstride orchestrator: drives an agent through Spec Kit phases behind an LLM reviewer gate, diagnoses stuck phases and tunes its own per-phase settings from run telemetry."
   lang: "Python"
   langColor: "#3572A5"
   stars: 4
@@ -107,7 +107,7 @@
   description: "Fast, free first-pass security triage of a code folder with a local antares-1b (Granite-4.0) model."
   lang: "Shell"
   langColor: "#89e051"
-  stars: 2
+  stars: 3
   category: inference
   pinned: true
   order: 10
@@ -193,26 +193,6 @@
   category: network
   pinned: true
   order: 18
-- id: "specstride-core"
-  name: "specstride-core"
-  url: https://github.com/mairp/specstride-core
-  description: "The Specstride engine: loop engineering and governance for coding agents. Independent critic per phase, signed approvals, one commit per approved phase."
-  lang: "TypeScript"
-  langColor: "#3178c6"
-  stars: 1
-  category: method
-  pinned: false
-  order: 19
-- id: "specstride-dsh"
-  name: "specstride-dsh"
-  url: https://github.com/mairp/specstride-dsh
-  description: "The dsh host of Specstride: skills, shim, doctor and eval driver over the pinned specstride-core."
-  lang: "TypeScript"
-  langColor: "#3178c6"
-  stars: 1
-  category: method
-  pinned: false
-  order: 20
 - id: "specstride.ai"
   name: "specstride.ai"
   url: https://github.com/mairp/specstride.ai
@@ -222,43 +202,17 @@
   stars: 1
   category: method
   pinned: false
-  order: 21
-- id: "specstride-example"
-  name: "specstride-example"
-  url: https://github.com/mairp/specstride-example
-  description: "Try Specstride in five minutes: a tiny Spec Kit feature, implemented, tested, reviewed and committed phase by phase."
-  category: method
-  pinned: false
-  order: 22
-- id: "claude-plugins"
-  name: "claude-plugins"
-  url: https://github.com/mairp/claude-plugins
-  description: "Marlon De Paz's Claude Code plugin marketplace."
-  lang: "Shell"
-  langColor: "#89e051"
+  order: 19
+- id: "specstride-core"
+  name: "specstride-core"
+  url: https://github.com/mairp/specstride-core
+  description: "The Specstride engine: loop engineering and governance for coding agents. An independent reviewer per phase, signed approvals, one commit per approved phase."
+  lang: "TypeScript"
+  langColor: "#3178c6"
   stars: 1
   category: method
   pinned: false
-  order: 23
-- id: "agent-skills"
-  name: "agent-skills"
-  url: https://github.com/mairp/agent-skills
-  description: "Agent skills I use every day: GPU and fleet ops, Proxmox ops/triage, local-model routing, fleet memory, spec reconciliation, spec-corpus curation."
-  lang: "Python"
-  langColor: "#3572A5"
-  category: agents
-  pinned: false
-  order: 24
-- id: "kanban"
-  name: "kanban"
-  url: https://github.com/mairp/kanban
-  description: "Persistent kanban board — Hono API + Next.js + SQLite + Claude AI + Telegram bot integration."
-  lang: "Shell"
-  langColor: "#89e051"
-  stars: 1
-  category: applied
-  pinned: false
-  order: 25
+  order: 20
 - id: "gpu_rtx_3090"
   name: "gpu_rtx_3090"
   url: https://github.com/mairp/gpu_rtx_3090
@@ -268,7 +222,63 @@
   stars: 1
   category: inference
   pinned: false
+  order: 21
+- id: "specstride-dsh"
+  name: "specstride-dsh"
+  url: https://github.com/mairp/specstride-dsh
+  description: "The dsh host of Specstride: skills, shim, doctor and eval driver over the pinned specstride-core."
+  lang: "TypeScript"
+  langColor: "#3178c6"
+  stars: 1
+  category: method
+  pinned: false
+  order: 22
+- id: "specstride-hermes"
+  name: "specstride-hermes"
+  url: https://github.com/mairp/specstride-hermes
+  description: "Local mirror of the specstride-hermes host repository (PR vehicle for eval branches)."
+  lang: "TypeScript"
+  langColor: "#3178c6"
+  stars: 1
+  category: applied
+  pinned: false
+  order: 23
+- id: "specstride-example"
+  name: "specstride-example"
+  url: https://github.com/mairp/specstride-example
+  description: "Try Specstride in five minutes: a tiny Spec Kit feature, implemented, tested, reviewed and committed phase by phase."
+  category: method
+  pinned: false
+  order: 24
+- id: "claude-plugins"
+  name: "claude-plugins"
+  url: https://github.com/mairp/claude-plugins
+  description: "Marlon De Paz's Claude Code plugin marketplace."
+  lang: "Shell"
+  langColor: "#89e051"
+  stars: 1
+  category: method
+  pinned: false
+  order: 25
+- id: "agent-skills"
+  name: "agent-skills"
+  url: https://github.com/mairp/agent-skills
+  description: "Agent skills I use every day: GPU and fleet ops, Proxmox ops/triage, local-model routing, fleet memory, spec reconciliation, spec-corpus curation."
+  lang: "Python"
+  langColor: "#3572A5"
+  category: agents
+  pinned: false
   order: 26
+- id: "kanban"
+  name: "kanban"
+  url: https://github.com/mairp/kanban
+  description: "Persistent kanban board — Hono API + Next.js + SQLite + Claude AI + Telegram bot integration."
+  lang: "Shell"
+  langColor: "#89e051"
+  stars: 1
+  category: applied
+  pinned: false
+  order: 27
 - id: "certforge"
   name: "certforge"
   url: https://github.com/mairp/certforge
@@ -278,7 +288,7 @@
   stars: 1
   category: network
   pinned: false
-  order: 27
+  order: 28
 - id: "duby"
   name: "duby"
   url: https://github.com/mairp/duby
@@ -288,4 +298,4 @@
   stars: 1
   category: applied
   pinned: false
-  order: 28
+  order: 29
