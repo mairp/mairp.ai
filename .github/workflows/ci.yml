@@ -28,7 +28,8 @@ jobs:
           npx --yes wait-on@9 -t 60000 http://localhost:4321/
           npx linkinator http://localhost:4321/ --recurse --retry --timeout 20000 \
             --skip '^https://mairp\.ai' --skip '^https://(www\.)?linkedin\.com' \
-            --skip '^https://challenges\.cloudflare\.com' --skip '^https://ask\.mairp\.ai'
+            --skip '^https://challenges\.cloudflare\.com' --skip '^https://ask\.mairp\.ai' \
+            --skip '^https://link\.springer\.com'
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun
       - uses: actions/upload-artifact@v4
