@@ -1,14 +1,4 @@
 # FAQ — buyer-voiced questions, answered with evidence links. `code` and [text](https://…) allowed.
-- id: faq-1
-  order: 1
-  q: Do you actually build, or only advise?
-  a: Both, but the bias is building. The reference evidence is shipped and runnable — working multi-agent intent-to-fabric code with verified convergence on a live containerlab fabric ([agentic-netops](https://github.com/mairp/agentic-netops)), deployed observability stacks, published research. Advisory engagements exist, but every recommendation is anchored to something built and demonstrable.
-
-- id: faq-2
-  order: 2
-  q: Can you work with our vendor X?
-  a: Yes — multivendor is the core of the practice, not an add-on. Public work spans Cisco IOS-XR/NX-OS, Nokia SR Linux and SR OS, and SONiC, with hands-on labs for Nokia ANYsec/MACsec security and streaming telemetry ([sros-anysec-lab](https://github.com/mairp/sros-anysec-lab)). Certifications across Cisco, Nokia, Kubernetes and NVIDIA back that range; Juniper and Red Hat estates are equally in scope.
-
 - id: faq-3
   order: 3
   q: How do you handle confidentiality?
@@ -29,11 +19,6 @@
   q: How do you price?
   a: Fixed-scope phases with a defined deliverable and verification bar per phase, priced up front; ongoing advisory or platform work on retainer. You always know what a phase costs and what "done" means before it starts — and "done" is on-device verified, not a status report.
 
-- id: faq-7
-  order: 7
-  q: Who controls the automation if agents are in the loop?
-  a: The same way the public reference build does — agents propose, controllers reconcile, telemetry verifies, and drift is repaired automatically, with guarded control planes so agent actions are bounded and auditable. Nothing is reported deployed until verified on the device; that rule is the product ([agentic-netops](https://github.com/mairp/agentic-netops)).
-
 - id: faq-8
   order: 8
   q: Can you train our team, not just deliver?
@@ -42,4 +27,4 @@
 - id: faq-9
   order: 9
   q: Do you actually work on quantum?
-  a: 'Applied quantum-safe networking — hands-on, public and verifiable: Nokia ANYsec (post-quantum-resistant, line-rate encryption for data-center fabrics), MACsec and Nokia NGE, exercised in public containerlab labs on Nokia SR OS FP5 vSIMs ([sros-anysec-lab](https://github.com/mairp/sros-anysec-lab), [sros-anysec-macsec-lab](https://github.com/mairp/sros-anysec-macsec-lab), building on the [srl-labs originals](https://github.com/srl-labs/sros-anysec-macsec-lab)) and presented as a quantum-safe ANYsec demonstration at MPLS SD & AI Net World 2024 — [demo video](https://www.youtube.com/watch?v=pAKnSQR694g). In depth: how post-quantum cryptography and keying change network design and operations, line-rate encryption inside EVPN/VXLAN fabrics, performance/latency trade-offs, and staged multi-vendor migration. Quantum-computing research itself (qubits, algorithms, hardware) is not the practice — making your fabric resistant to it is.'
+  a: 'Applied quantum-safe networking, not quantum computing. Nokia ANYsec (line-rate, post-quantum-resistant encryption for data-centre fabrics) and MACsec, exercised in public containerlab labs ([sros-anysec-lab](https://github.com/mairp/sros-anysec-lab), [sros-anysec-macsec-lab](https://github.com/mairp/sros-anysec-macsec-lab)) and shown at MPLS SD & AI Net World 2024 ([demo video](https://www.youtube.com/watch?v=pAKnSQR694g)). The work is what post-quantum keying changes in fabric design, performance and a staged multivendor migration.'
