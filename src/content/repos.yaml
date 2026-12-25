@@ -193,16 +193,26 @@
   category: network
   pinned: true
   order: 18
+- id: "claude-plugins"
+  name: "claude-plugins"
+  url: https://github.com/mairp/claude-plugins
+  description: "Marlon Paz's Claude Code plugin marketplace: antares-scan, specstride, mixture-of-loops, qmd-recall, gpu-ops, video-to-deck, speckit-batch."
+  lang: "Shell"
+  langColor: "#89e051"
+  stars: 1
+  category: method
+  pinned: false
+  order: 19
 - id: "specstride.ai"
   name: "specstride.ai"
   url: https://github.com/mairp/specstride.ai
-  description: "Website for Specstride: development governance for coding agents, a Claude Code plugin. Built as a reusable template."
+  description: "Website for Specstride, development governance for coding agents: the engine and its Claude Code, dsh and Hermes hosts. Built as a reusable Astro template."
   lang: "Astro"
   langColor: "#8b949e"
   stars: 1
   category: method
   pinned: false
-  order: 19
+  order: 20
 - id: "specstride-core"
   name: "specstride-core"
   url: https://github.com/mairp/specstride-core
@@ -212,7 +222,16 @@
   stars: 1
   category: method
   pinned: false
-  order: 20
+  order: 21
+- id: "agent-skills"
+  name: "agent-skills"
+  url: https://github.com/mairp/agent-skills
+  description: "Agent skills I use every day: GPU and fleet ops, Proxmox ops/triage, local-model routing, fleet memory, spec reconciliation, spec-corpus curation."
+  lang: "Python"
+  langColor: "#3572A5"
+  category: agents
+  pinned: false
+  order: 22
 - id: "gpu_rtx_3090"
   name: "gpu_rtx_3090"
   url: https://github.com/mairp/gpu_rtx_3090
@@ -222,7 +241,7 @@
   stars: 1
   category: inference
   pinned: false
-  order: 21
+  order: 23
 - id: "specstride-dsh"
   name: "specstride-dsh"
   url: https://github.com/mairp/specstride-dsh
@@ -232,41 +251,22 @@
   stars: 1
   category: method
   pinned: false
-  order: 22
+  order: 24
 - id: "specstride-hermes"
   name: "specstride-hermes"
   url: https://github.com/mairp/specstride-hermes
-  description: "Local mirror of the specstride-hermes host repository (PR vehicle for eval branches)."
+  description: "The Hermes host of Specstride: three skills over the pinned specstride-core, so Hermes runs the same reviewed, signed, committed loop."
   lang: "TypeScript"
   langColor: "#3178c6"
   stars: 1
   category: applied
   pinned: false
-  order: 23
+  order: 25
 - id: "specstride-example"
   name: "specstride-example"
   url: https://github.com/mairp/specstride-example
   description: "Try Specstride in five minutes: a tiny Spec Kit feature, implemented, tested, reviewed and committed phase by phase."
   category: method
-  pinned: false
-  order: 24
-- id: "claude-plugins"
-  name: "claude-plugins"
-  url: https://github.com/mairp/claude-plugins
-  description: "Marlon De Paz's Claude Code plugin marketplace."
-  lang: "Shell"
-  langColor: "#89e051"
-  stars: 1
-  category: method
-  pinned: false
-  order: 25
-- id: "agent-skills"
-  name: "agent-skills"
-  url: https://github.com/mairp/agent-skills
-  description: "Agent skills I use every day: GPU and fleet ops, Proxmox ops/triage, local-model routing, fleet memory, spec reconciliation, spec-corpus curation."
-  lang: "Python"
-  langColor: "#3572A5"
-  category: agents
   pinned: false
   order: 26
 - id: "kanban"
@@ -289,13 +289,3 @@
   category: network
   pinned: false
   order: 28
-- id: "duby"
-  name: "duby"
-  url: https://github.com/mairp/duby
-  description: "AI investment-analysis agent — monitors Telegram channels for trading signals, enriches them with live market data, and delivers position-sized analysis via a dashboard and Telegram bot."
-  lang: "Python"
-  langColor: "#3572A5"
-  stars: 1
-  category: applied
-  pinned: false
-  order: 29
