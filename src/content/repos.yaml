@@ -193,14 +193,14 @@
   category: network
   pinned: true
   order: 18
-- id: "claude-plugins"
-  name: "claude-plugins"
-  url: https://github.com/mairp/claude-plugins
-  description: "Marlon Paz's Claude Code plugin marketplace: antares-scan, specstride, mixture-of-loops, qmd-recall, gpu-ops, video-to-deck, speckit-batch."
-  lang: "Shell"
-  langColor: "#89e051"
+- id: "specstride-hermes"
+  name: "specstride-hermes"
+  url: https://github.com/mairp/specstride-hermes
+  description: "The Hermes host of Specstride: three skills over the pinned specstride-core, so Hermes runs the same reviewed, signed, committed loop."
+  lang: "TypeScript"
+  langColor: "#3178c6"
   stars: 1
-  category: method
+  category: applied
   pinned: false
   order: 19
 - id: "specstride.ai"
@@ -223,6 +223,16 @@
   category: method
   pinned: false
   order: 21
+- id: "claude-plugins"
+  name: "claude-plugins"
+  url: https://github.com/mairp/claude-plugins
+  description: "Marlon Paz's Claude Code plugin marketplace: antares-scan, specstride, mixture-of-loops, qmd-recall, gpu-ops, video-to-deck, speckit-batch."
+  lang: "Shell"
+  langColor: "#89e051"
+  stars: 1
+  category: method
+  pinned: false
+  order: 22
 - id: "agent-skills"
   name: "agent-skills"
   url: https://github.com/mairp/agent-skills
@@ -231,7 +241,7 @@
   langColor: "#3572A5"
   category: agents
   pinned: false
-  order: 22
+  order: 23
 - id: "gpu_rtx_3090"
   name: "gpu_rtx_3090"
   url: https://github.com/mairp/gpu_rtx_3090
@@ -241,7 +251,7 @@
   stars: 1
   category: inference
   pinned: false
-  order: 23
+  order: 24
 - id: "specstride-dsh"
   name: "specstride-dsh"
   url: https://github.com/mairp/specstride-dsh
@@ -250,16 +260,6 @@
   langColor: "#3178c6"
   stars: 1
   category: method
-  pinned: false
-  order: 24
-- id: "specstride-hermes"
-  name: "specstride-hermes"
-  url: https://github.com/mairp/specstride-hermes
-  description: "The Hermes host of Specstride: three skills over the pinned specstride-core, so Hermes runs the same reviewed, signed, committed loop."
-  lang: "TypeScript"
-  langColor: "#3178c6"
-  stars: 1
-  category: applied
   pinned: false
   order: 25
 - id: "specstride-example"
