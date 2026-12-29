@@ -1,15 +1,13 @@
 ---
-// The portrait slot. With PORTRAIT set in src/lib/site.ts it shows the photo;
+// The portrait slot. With PORTRAIT set in src/lib/site.ts it shows the picture;
 // until then it shows a typographic place card, so the page is finished either way.
-// The photo is a cut-out on a cobalt panel that is part of the image. On drafting
-// paper it is shown as a print: monochrome, warm, in a raised paper mount, so the
-// baked-in panel reads as a grey studio backdrop.
+// The picture is an illustrated avatar, shown in full colour in a raised paper mount.
 import { PORTRAIT, SITE } from '../lib/site';
 const places = ['Lisboa', 'Abu Dhabi'];
 ---
 {PORTRAIT ? (
   <figure class="portrait chip">
-    <img src={PORTRAIT.src} srcset={`${PORTRAIT.small} 400w, ${PORTRAIT.src} ${PORTRAIT.width}w`} sizes="(min-width: 900px) 320px, 192px" alt={`Portrait of ${SITE.name}`} width={PORTRAIT.width} height={PORTRAIT.height} loading="lazy" decoding="async" />
+    <img src={PORTRAIT.src} srcset={`${PORTRAIT.small} 400w, ${PORTRAIT.src} ${PORTRAIT.width}w`} sizes="(min-width: 900px) 320px, 192px" alt={`Illustrated avatar of ${SITE.name}: a hawk engineer in glasses, a riveted steel cap and armour with a glowing chip on the chest`} width={PORTRAIT.width} height={PORTRAIT.height} loading="lazy" decoding="async" />
     <figcaption>{places.join(', ')}</figcaption>
   </figure>
 ) : (
@@ -27,8 +25,7 @@ const places = ['Lisboa', 'Abu Dhabi'];
   @media (min-width: 900px) { .portrait { max-width: 19rem; padding: 12px 12px 14px; } }
   .portrait img {
     display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 4px;
-    background: #8d877c;
-    filter: grayscale(1) sepia(0.28) contrast(1.06) brightness(1.03);
+    background: #5a3d22;
   }
   .portrait figcaption { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
   @media print { .portrait { rotate: none; } }

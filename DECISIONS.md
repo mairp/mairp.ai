@@ -96,20 +96,11 @@ outside the repository.
   node sage-light with the check. The social card (the sheet, the name, the hero drawing
   at rest) and the icons regenerate from it; the card is set in static Latin cuts of
   Instrument Sans and IBM Plex Mono (`scripts/assets`, OFL).
-- **Portrait on drafting paper.** The photo keeps its baked cobalt panel but is shown as
-  a print: monochrome warm (CSS filter), in a paper mount tilted 1.2°. The panel reads as
-  a grey studio backdrop. Print drops the tilt.
-- **Portrait.** `PORTRAIT` in `src/lib/site.ts`. Since 2026-11-18 it is the studio
-  photo, cut out of its grey backdrop and set on a flat cobalt panel with the head
-  rising above the panel's top edge. The suit is already ink and the shirt paper, so
-  only the backdrop had to change for the photo to belong to the page; the red tie is
-  left as the one warm note. The panel and its rounded corners are part of the image
-  (transparent WebP), so it prints and needs no extra CSS. This is a fourth cobalt
-  surface next to the three panels, accepted because it is a photograph, not a band.
-  Tried and dropped: the fabric motif behind him (its lines met the head at ear and
-  jaw height and turned to noise at 192 px), an ink ground (the suit disappears into
-  it) and a mist ground (reads as an ID photo). Nothing about the person is retouched.
-  The source photo, the cut-out and the render script stay outside the repository.
+- **Portrait.** `PORTRAIT` in `src/lib/site.ts`. Since 2026-12-30 it is an illustrated
+  avatar, a hawk engineer, cropped 4:5 to head and chest so the face still reads at
+  192 px. It is shown in full colour in a paper mount tilted 1.2° (print drops the
+  tilt): the earlier monochrome filter was made for the studio photo and would remove
+  the green and amber lights. The full-size artwork stays outside the repository.
   With `PORTRAIT` unset, the slot shows a typographic place card.
 - **Kept:** sourced figures next to every number, the print stylesheet, the strict CSP
   (no inline styles, one hashed inline script), and every URL and anchor.
@@ -227,6 +218,8 @@ sheer card count on the ledger band — trim `.reveal` and halos further there.
 - 2026-11-18: studio portrait. The images ship as `portrait-2026.webp` and
   `portrait-2026-400.webp`; the previous `portrait.webp` and `portrait-400.webp`
   are removed, so those two URLs now return 404.
+- 2026-12-30: illustrated avatar. The images ship as `avatar-hawk.webp` and
+  `avatar-hawk-400.webp`; `portrait-2026.webp` and `portrait-2026-400.webp` are removed.
 
 ## Addendum (2026-10-07): vendor band updates
 
