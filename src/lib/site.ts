@@ -33,8 +33,8 @@ export const NAV = [
  * new picture gets a new file name.
  */
 export const PORTRAIT: { src: string; small: string; width: number; height: number } | null = {
-  src: '/assets/avatar-hawk.webp',
-  small: '/assets/avatar-hawk-400.webp',
+  src: '/assets/avatar-hawk-sapphire.webp',
+  small: '/assets/avatar-hawk-sapphire-400.webp',
   width: 640,
   height: 800,
 };

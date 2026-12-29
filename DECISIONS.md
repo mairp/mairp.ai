@@ -100,7 +100,7 @@ outside the repository.
   avatar, a hawk engineer, cropped 4:5 to head and chest so the face still reads at
   192 px. It is shown in full colour in a paper mount tilted 1.2° (print drops the
   tilt): the earlier monochrome filter was made for the studio photo and would remove
-  the green and amber lights. The full-size artwork stays outside the repository.
+  the sapphire and amber lights. The full-size artwork stays outside the repository.
   With `PORTRAIT` unset, the slot shows a typographic place card.
 - **Kept:** sourced figures next to every number, the print stylesheet, the strict CSP
   (no inline styles, one hashed inline script), and every URL and anchor.
@@ -218,8 +218,9 @@ sheer card count on the ledger band — trim `.reveal` and halos further there.
 - 2026-11-18: studio portrait. The images ship as `portrait-2026.webp` and
   `portrait-2026-400.webp`; the previous `portrait.webp` and `portrait-400.webp`
   are removed, so those two URLs now return 404.
-- 2026-12-30: illustrated avatar. The images ship as `avatar-hawk.webp` and
-  `avatar-hawk-400.webp`; `portrait-2026.webp` and `portrait-2026-400.webp` are removed.
+- 2026-12-30: illustrated avatar. The images ship as `avatar-hawk-sapphire.webp` and
+  `avatar-hawk-sapphire-400.webp`; `portrait-2026.webp` and `portrait-2026-400.webp` are
+  removed, as is the green first version (`avatar-hawk*.webp`), live for part of that day.
 
 ## Addendum (2026-10-07): vendor band updates
 
