@@ -193,6 +193,16 @@
   category: network
   pinned: true
   order: 18
+- id: "specstride-core"
+  name: "specstride-core"
+  url: https://github.com/mairp/specstride-core
+  description: "The Specstride engine: loop engineering and governance for coding agents. An independent reviewer per phase, signed approvals, one commit per approved phase."
+  lang: "TypeScript"
+  langColor: "#3178c6"
+  stars: 1
+  category: method
+  pinned: false
+  order: 19
 - id: "specstride-hermes"
   name: "specstride-hermes"
   url: https://github.com/mairp/specstride-hermes
@@ -202,23 +212,13 @@
   stars: 1
   category: applied
   pinned: false
-  order: 19
+  order: 20
 - id: "specstride.ai"
   name: "specstride.ai"
   url: https://github.com/mairp/specstride.ai
   description: "Website for Specstride, development governance for coding agents: the engine and its Claude Code, dsh and Hermes hosts. Built as a reusable Astro template."
   lang: "Astro"
   langColor: "#8b949e"
-  stars: 1
-  category: method
-  pinned: false
-  order: 20
-- id: "specstride-core"
-  name: "specstride-core"
-  url: https://github.com/mairp/specstride-core
-  description: "The Specstride engine: loop engineering and governance for coding agents. An independent reviewer per phase, signed approvals, one commit per approved phase."
-  lang: "TypeScript"
-  langColor: "#3178c6"
   stars: 1
   category: method
   pinned: false
