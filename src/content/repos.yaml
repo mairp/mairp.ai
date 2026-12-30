@@ -31,26 +31,6 @@
   category: method
   pinned: true
   order: 2
-- id: "specstride"
-  name: "specstride"
-  url: https://github.com/mairp/specstride
-  description: "The earlier Python Specstride orchestrator: drives an agent through Spec Kit phases behind an LLM reviewer gate, diagnoses stuck phases and tunes its own per-phase settings from run telemetry."
-  lang: "Python"
-  langColor: "#3572A5"
-  stars: 4
-  category: method
-  pinned: true
-  order: 3
-- id: "mixture-of-loops"
-  name: "mixture-of-loops"
-  url: https://github.com/mairp/mixture-of-loops
-  description: "Generate provenance-bound, unattended Specstride pipelines from Spec Kit artifacts."
-  lang: "Python"
-  langColor: "#3572A5"
-  stars: 1
-  category: method
-  pinned: true
-  order: 4
 - id: "agent-observability-stack"
   name: "agent-observability-stack"
   url: https://github.com/mairp/agent-observability-stack
@@ -60,7 +40,7 @@
   stars: 1
   category: agents
   pinned: true
-  order: 5
+  order: 3
 - id: "agentic-ops-bench"
   name: "agentic-ops-bench"
   url: https://github.com/mairp/agentic-ops-bench
@@ -70,7 +50,7 @@
   stars: 1
   category: inference
   pinned: true
-  order: 6
+  order: 4
 - id: "trustcircle"
   name: "trustcircle"
   url: https://github.com/mairp/trustcircle
@@ -80,7 +60,7 @@
   stars: 1
   category: method
   pinned: true
-  order: 7
+  order: 5
 - id: "qmd-memory-stack"
   name: "qmd-memory-stack"
   url: https://github.com/mairp/qmd-memory-stack
@@ -90,7 +70,7 @@
   stars: 1
   category: agents
   pinned: true
-  order: 8
+  order: 6
 - id: "qmd-gateway"
   name: "qmd-gateway"
   url: https://github.com/mairp/qmd-gateway
@@ -100,7 +80,7 @@
   stars: 1
   category: agents
   pinned: true
-  order: 9
+  order: 7
 - id: "antares-scan"
   name: "antares-scan"
   url: https://github.com/mairp/antares-scan
@@ -110,7 +90,7 @@
   stars: 3
   category: inference
   pinned: true
-  order: 10
+  order: 8
 - id: "video-to-deck"
   name: "video-to-deck"
   url: https://github.com/mairp/video-to-deck
@@ -120,7 +100,7 @@
   stars: 2
   category: applied
   pinned: true
-  order: 11
+  order: 9
 - id: "kedin"
   name: "kedin"
   url: https://github.com/mairp/kedin
@@ -130,7 +110,7 @@
   stars: 1
   category: applied
   pinned: true
-  order: 12
+  order: 10
 - id: "havan"
   name: "havan"
   url: https://github.com/mairp/havan
@@ -138,7 +118,7 @@
   stars: 1
   category: applied
   pinned: true
-  order: 13
+  order: 11
 - id: "kind-cilium-hubble-cluster"
   name: "kind-cilium-hubble-cluster"
   url: https://github.com/mairp/kind-cilium-hubble-cluster
@@ -149,7 +129,7 @@
   forks: 1
   category: agents
   pinned: true
-  order: 14
+  order: 12
 - id: "srl-sros-telemetry-lab"
   name: "srl-sros-telemetry-lab"
   url: https://github.com/mairp/srl-sros-telemetry-lab
@@ -160,7 +140,7 @@
   forks: fork
   category: network
   pinned: true
-  order: 15
+  order: 13
 - id: "sros-anysec-lab"
   name: "sros-anysec-lab"
   url: https://github.com/mairp/sros-anysec-lab
@@ -171,7 +151,7 @@
   forks: fork
   category: network
   pinned: true
-  order: 16
+  order: 14
 - id: "sros-anysec-macsec-lab"
   name: "sros-anysec-macsec-lab"
   url: https://github.com/mairp/sros-anysec-macsec-lab
@@ -181,7 +161,7 @@
   forks: fork
   category: network
   pinned: true
-  order: 17
+  order: 15
 - id: "vrnetlab"
   name: "vrnetlab"
   url: https://github.com/mairp/vrnetlab
@@ -192,7 +172,7 @@
   forks: fork
   category: network
   pinned: true
-  order: 18
+  order: 16
 - id: "specstride-core"
   name: "specstride-core"
   url: https://github.com/mairp/specstride-core
@@ -202,7 +182,7 @@
   stars: 1
   category: method
   pinned: false
-  order: 19
+  order: 17
 - id: "specstride-hermes"
   name: "specstride-hermes"
   url: https://github.com/mairp/specstride-hermes
@@ -212,7 +192,7 @@
   stars: 1
   category: applied
   pinned: false
-  order: 20
+  order: 18
 - id: "specstride.ai"
   name: "specstride.ai"
   url: https://github.com/mairp/specstride.ai
@@ -222,7 +202,7 @@
   stars: 1
   category: method
   pinned: false
-  order: 21
+  order: 19
 - id: "claude-plugins"
   name: "claude-plugins"
   url: https://github.com/mairp/claude-plugins
@@ -232,7 +212,7 @@
   stars: 1
   category: method
   pinned: false
-  order: 22
+  order: 20
 - id: "agent-skills"
   name: "agent-skills"
   url: https://github.com/mairp/agent-skills
@@ -241,7 +221,7 @@
   langColor: "#3572A5"
   category: agents
   pinned: false
-  order: 23
+  order: 21
 - id: "gpu_rtx_3090"
   name: "gpu_rtx_3090"
   url: https://github.com/mairp/gpu_rtx_3090
@@ -251,7 +231,7 @@
   stars: 1
   category: inference
   pinned: false
-  order: 24
+  order: 22
 - id: "specstride-dsh"
   name: "specstride-dsh"
   url: https://github.com/mairp/specstride-dsh
@@ -261,14 +241,14 @@
   stars: 1
   category: method
   pinned: false
-  order: 25
+  order: 23
 - id: "specstride-example"
   name: "specstride-example"
   url: https://github.com/mairp/specstride-example
   description: "Try Specstride in five minutes: a tiny Spec Kit feature, implemented, tested, reviewed and committed phase by phase."
   category: method
   pinned: false
-  order: 26
+  order: 24
 - id: "kanban"
   name: "kanban"
   url: https://github.com/mairp/kanban
@@ -278,7 +258,7 @@
   stars: 1
   category: applied
   pinned: false
-  order: 27
+  order: 25
 - id: "certforge"
   name: "certforge"
   url: https://github.com/mairp/certforge
@@ -288,4 +268,4 @@
   stars: 1
   category: network
   pinned: false
-  order: 28
+  order: 26
